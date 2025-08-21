@@ -7,11 +7,15 @@ import {
   Param,
   Delete,
   ValidationPipe,
+  UseGuards,
+  Request,
 } from '@nestjs/common';
 import { TasksService } from './tasks.service';
 import { CreateTaskDto, UpdateTaskDto } from './dto/create-task.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @Controller('tasks')
+@UseGuards(JwtAuthGuard) // Protect all routes in this controller
 export class TasksController {
   constructor(private readonly tasksService: TasksService) {}
 
