@@ -92,6 +92,7 @@ export class AuthService {
       _id: user._id!.toString(), // ← Convert ObjectId to string
       name: user.name,
       email: user.email,
+      role: user.role,
     };
   }
 }

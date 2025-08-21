@@ -3,6 +3,12 @@ import { Document, Types } from 'mongoose';
 
 export type UserDocument = User & Document;
 
+export enum UserRole {
+  ADMIN = 'admin',
+  USER = 'user',
+  VISITOR = 'visitor',
+}
+
 @Schema({ timestamps: true })
 export class User {
   _id?: Types.ObjectId;
@@ -15,6 +21,13 @@ export class User {
 
   @Prop({ required: true })
   password: string;
+
+  @Prop({
+    type: String,
+    enum: UserRole,
+    default: UserRole.USER, // Default role for new signups
+  })
+  role: UserRole;
 
   @Prop({ default: Date.now })
   createdAt: Date;
